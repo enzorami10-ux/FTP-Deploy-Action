@@ -1,4 +1,4 @@
-import { optionalBoolean, optionalInt, optionalLogLevel, optionalProtocol, optionalSecurity, optionalString } from "./parse";
+import { optionalBoolean, optionalInt, optionalLogLevel, optionalProtocol, optionalSecurity, optionalString, optionalStringArray } from "./parse";
 
 describe("boolean", () => {
     test("false", () => {
@@ -101,5 +101,37 @@ describe("security", () => {
 
     test("strict", () => {
         expect(optionalSecurity("test", "strict")).toBe("strict");
+    });
+});
+
+describe("int validation", () => {
+    test("rejects trailing text", () => {
+        expect(() => optionalInt("test", "12abc")).toThrow();
+    });
+
+    test("rejects decimals", () => {
+        expect(() => optionalInt("test", "1.5")).toThrow();
+    });
+
+    test("rejects scientific notation", () => {
+        expect(() => optionalInt("test", "1e3")).toThrow();
+    });
+
+    test("allows surrounding spaces", () => {
+        expect(optionalInt("test", " 21 ")).toBe(21);
+    });
+});
+
+describe("string array", () => {
+    test("empty", () => {
+        expect(optionalStringArray("test", [])).toBe(undefined);
+    });
+
+    test("only blank lines", () => {
+        expect(optionalStringArray("test", ["", "  "])).toBe(undefined);
+    });
+
+    test("trims and drops blank lines", () => {
+        expect(optionalStringArray("test", [" **/.git* ", "", "**/node_modules/**"])).toEqual(["**/.git*", "**/node_modules/**"]);
     });
 });

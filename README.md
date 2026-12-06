@@ -88,11 +88,11 @@ jobs:
     - name: 🚚 Get latest code
       uses: actions/checkout@v6
 
-    - name: Use Node.js 16
-      uses: actions/setup-node@v2
+    - name: Use Node.js 22
+      uses: actions/setup-node@v4
       with:
-        node-version: '16'
-      
+        node-version: '22'
+
     - name: 🔨 Build Project
       run: |
         npm install
