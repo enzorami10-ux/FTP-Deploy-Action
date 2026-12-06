@@ -9180,21 +9180,24 @@ function optionalInt(argumentName, rawValue) {
     if (rawValue.length === 0) {
         return undefined;
     }
-    const valueAsNumber = parseFloat(rawValue);
-    if (Number.isInteger(valueAsNumber)) {
+    const cleanValue = rawValue.trim();
+    const valueAsNumber = Number(cleanValue);
+    // Number("") === 0 and Number("12abc") is NaN, so also require only digits
+    if (/^-?\d+$/.test(cleanValue) && Number.isSafeInteger(valueAsNumber)) {
         return valueAsNumber;
     }
     throw new Error(`${argumentName}: invalid parameter - you provided "${rawValue}". Try a whole number (no decimals) instead like 1234`);
 }
 exports.optionalInt = optionalInt;
 function optionalStringArray(argumentName, rawValue) {
-    if (rawValue.length === 0) {
+    if (typeof rawValue === "string") {
+        throw new Error(`${argumentName}: invalid parameter - you provided "${rawValue}". This option expects a list in the EXACT format described in the readme`);
+    }
+    const cleanValue = rawValue.map(value => value.trim()).filter(value => value.length > 0);
+    if (cleanValue.length === 0) {
         return undefined;
     }
-    if (typeof rawValue === "string") {
-        throw new Error(`${argumentName}: invalid parameter - you provided "${rawValue}". This option expects an list in the EXACT format described in the readme`);
-    }
-    return rawValue;
+    return cleanValue;
 }
 exports.optionalStringArray = optionalStringArray;
 

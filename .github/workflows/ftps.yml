@@ -7,6 +7,8 @@ on:
 jobs:
   deploy:
     name: 🚀 Deploy website every commit
+    # Only run on the upstream repo: forks don't have the test server's password
+    if: github.repository == 'SamKirkland/FTP-Deploy-Action'
     runs-on: ubuntu-latest
     steps:
       - name: 🚚 Get latest code
